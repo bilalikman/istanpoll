@@ -11,8 +11,8 @@
             --card-bg: #ffffff;
             --text-main: #0f172a;
             --text-muted: #64748b;
-            --accent: #e11d48; /* Boğaz & Lale kırmızısı vurgusu */
-            --accent-blue: #0284c7; /* Boğaz mavisi */
+            --accent: #e11d48;
+            --accent-blue: #0284c7;
             --border: #e2e8f0;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -104,6 +104,43 @@
             50% { transform: scale(1.2); opacity: 1; }
             100% { transform: scale(0.95); opacity: 0.7; }
         }
+        /* Paylaşım Alanı Stilleri */
+        .share-box {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed var(--border);
+            text-align: center;
+        }
+        .share-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-share {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.6rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .btn-share:hover { transform: translateY(-2px); opacity: 0.92; }
+        .btn-wa { background-color: #25D366; color: #ffffff; }
+        .btn-x { background-color: #0f172a; color: #ffffff; }
+        .btn-copy { background-color: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+
         .results-section {
             max-width: 900px;
             margin: 0 auto 5rem;
@@ -151,6 +188,7 @@
         @media (max-width: 640px) {
             .hero h1 { font-size: 1.9rem; }
             .versus-grid { grid-template-columns: 1fr; }
+            .btn-share { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -171,10 +209,27 @@
         <div class="poll-header">
             <span class="live-dot"></span> Poll #01 — Live Now / Şu An Oylanıyor
         </div>
+        
         <!-- Tally Embed Başlangıç -->
         <iframe data-tally-src="https://tally.so" loading="lazy" width="100%" height="450" frameborder="0" marginheight="0" marginwidth="0" title="Istanpoll #01"></iframe>
         <script>var d=document,w="https://tally.so",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
         <!-- Tally Embed Bitiş -->
+
+        <!-- Tek Tıkla Paylaşım Alanı -->
+        <div class="share-box">
+            <div class="share-title">Challenge a friend / Arkadaşına gönder, o da oylasın:</div>
+            <div class="share-buttons">
+                <a class="btn-share btn-wa" href="https://whatsapp.comstanbul'a%20ilk%20kez%20gelen%20biri%20için%20en%20iyi%20mahalle%20hangisi?%20İstanbullular%20ve%20turistler%20oylarıyla%20yarışıyor.%20Sen%20de%205%20saniyede%20oy%20ver:%20https://istanpoll.com" target="_blank" rel="noopener">
+                    WhatsApp'ta Paylaş
+                </a>
+                <a class="btn-share btn-x" href="https://twitter.com👇&url=https://istanpoll.com" target="_blank" rel="noopener">
+                    X'te Paylaş (Tweet)
+                </a>
+                <button class="btn-share btn-copy" onclick="copyLink(this)">
+                    Linki Kopyala
+                </button>
+            </div>
+        </div>
     </main>
 
     <section class="results-section">
@@ -200,5 +255,7 @@
         <p>© 2026 Istanpoll — Crowdsourced City Guide of Istanbul.</p>
     </footer>
 
-</body>
-</html>
+    <script>
+        function copyLink(btn) {
+            navigator.clipboard.writeText('https://istanpoll.com');
+            const originalText = btn.innerText;
