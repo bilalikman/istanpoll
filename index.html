@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ISTANPOLL — İstanbul'un Kültür, Yaşam ve Nabız Rehberi</title>
-    <meta name="description" content="İstanbul'un en iyi mekanları, kültürel etkinlikleri, şehir rehberi ve gerçek zamanlı toplumsal algı endeksi.">
+    <title>ISTANPOLL — İstanbul'un Kültür, Yaşam ve Nabız Platformu</title>
+    <meta name="description" content="İstanbul'un en iyi mekanları, kültürel etkinlikleri, şehir rehberi ve yerliler ile turistlerin gerçek zamanlı oylama platformu.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body { 
@@ -42,296 +41,134 @@
                 </div>
                 <div>
                     <span class="font-extrabold tracking-tighter text-2xl text-white">istan<span class="gradient-text">poll</span></span>
-                    <span class="block text-[10px] mono tracking-widest uppercase text-slate-400">City Culture & Pulse</span>
+                    <span class="block text-[10px] mono tracking-widest uppercase text-slate-400">Locals vs. Travelers</span>
                 </div>
             </div>
 
             <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-slate-300">
-                <a href="#guide" class="hover:text-cyan-400 transition">Şehir Rehberi</a>
-                <a href="#events" class="hover:text-pink-400 transition">Etkinlikler</a>
-                <a href="#polls" class="hover:text-indigo-400 transition">Canlı Nabız</a>
-                <a href="#api" class="hover:text-cyan-400 transition">AI & Veri</a>
+                <a href="#poll-section" class="hover:text-cyan-400 transition">Canlı Anket</a>
+                <a href="#halloffame" class="hover:text-pink-400 transition">Kazananlar (Hall of Fame)</a>
+                <a href="#guide" class="hover:text-indigo-400 transition">Şehir Seçkisi</a>
             </nav>
 
-            <a href="#polls" class="bg-gradient-to-r from-pink-500 to-indigo-600 text-white px-5 py-2.5 rounded-full text-xs font-bold tracking-wide shadow-lg shadow-pink-500/20 hover:scale-105 transition">
-                Oy Ver & Katıl
+            <a href="#poll-section" class="bg-gradient-to-r from-pink-500 to-indigo-600 text-white px-5 py-2.5 rounded-full text-xs font-bold tracking-wide shadow-lg shadow-pink-500/20 hover:scale-105 transition">
+                Hemen Oy Ver
             </a>
         </div>
     </header>
 
     <!-- Büyük Manşet / Hero Alanı -->
-    <section class="max-w-7xl mx-auto px-6 pt-12 pb-16">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7">
-                <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink-400 mb-4 bg-pink-500/10 px-3 py-1 rounded-full border border-pink-500/20">
-                    ● İSTANBUL KÜLTÜR & YAŞAM SEÇKİSİ
-                </span>
-                <h1 class="serif text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
-                    Metropolün ritmi. <br><span class="gradient-text italic">Keşfet, oyla, nabzı tut.</span>
-                </h1>
-                <p class="mt-5 text-slate-300 text-lg leading-relaxed max-w-xl">
-                    İstanbul’un en özel mekanları, sanat rotaları, yeme-içme kültürü ve kentin gerçek zamanlı sosyal eğilimleri tek bir editoryal çatı altında.
-                </p>
-                <div class="mt-8 flex flex-wrap gap-4">
-                    <a href="#guide" class="bg-white text-slate-950 font-bold px-7 py-3.5 rounded-xl hover:bg-cyan-50 transition shadow-xl">
-                        Rehberi Keşfet ↓
-                    </a>
-                    <a href="#polls" class="glass-card text-white font-semibold px-7 py-3.5 rounded-xl hover:border-indigo-400/50 transition">
-                        Canlı Anketlere Git
-                    </a>
+    <section class="max-w-7xl mx-auto px-6 pt-16 pb-12">
+        <div class="text-center max-w-3xl mx-auto">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink-400 mb-4 bg-pink-500/10 px-4 py-1.5 rounded-full border border-pink-500/20">
+                ● İSTANBUL'UN GERÇEK NABZI
+            </span>
+            <h1 class="serif text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
+                Turist tuzaklarına son. <br><span class="gradient-text italic">Şehrin en iyilerini halk seçiyor.</span>
+            </h1>
+            <p class="mt-6 text-slate-300 text-lg leading-relaxed">
+                İstanbullular ile şehri ziyaret eden gezginlerin zevkleri ne kadar farklı? İlk kez gelenler nerede kalmalı, en iyi kahve nerede içilir? Oyunu ver, karşılaştırmalı analizin bir parçası ol.
+            </p>
+        </div>
+    </section>
+
+    <!-- CANLI ANKET BÖLÜMÜ (Tally.so Gömülü Alanı) -->
+    <section id="poll-section" class="max-w-4xl mx-auto px-6 py-8">
+        <div class="glass-card rounded-3xl p-6 md:p-10 shadow-2xl border border-indigo-500/20">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                <div>
+                    <span class="text-xs mono uppercase text-cyan-400 font-bold">HAFTANIN SORUSU #01</span>
+                    <h2 class="serif text-2xl font-bold text-white mt-1">İstanbul'a İlk Kez Gelen Biri İçin En İyi Mahalle Hangisi?</h2>
                 </div>
+                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold mono">CANLI</span>
             </div>
-            
-            <!-- Manşet Görsel Kartı -->
-            <div class="lg:col-span-5">
-                <div class="glass-card rounded-3xl p-6 relative overflow-hidden group">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent z-10"></div>
-                    <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl"></div>
-                    <div class="h-64 rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 border border-white/10 flex flex-col justify-end p-6 relative z-20">
-                        <span class="text-[11px] mono font-bold text-cyan-300 uppercase tracking-wider mb-1">HAFTANIN ÖZEL DOSYASI</span>
-                        <h3 class="serif text-2xl font-bold text-white">Karaköy'den Moda'ya: Yeni Nesil Kahve ve Tasarım Durakları</h3>
-                    </div>
+
+            <!-- Tally.so Anket Embed Alanı -->
+            <div class="w-full bg-slate-950/50 rounded-2xl overflow-hidden min-h-[400px] flex items-center justify-center border border-white/5">
+                <!-- BURAYA TALLY.SO EMBED KODUNU YAPIŞTIRACAKSIN -->
+                <div class="text-center p-8">
+                    <p class="text-slate-400 text-sm mb-3">Tally.so anket formunuz buraya yüklenecektir.</p>
+                    <p class="text-xs text-indigo-400 mono">[ Tally embed kodunu buraya ekleyin ]</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Bölüm 1: Şehir ve Mekan Rehberi -->
-    <section id="guide" class="max-w-7xl mx-auto px-6 py-12 border-t border-white/10">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">ŞEHİR REHBERİ</span>
-                <h2 class="serif text-3xl font-bold text-white mt-1">Mekanlar, Rotalar & Yaşam</h2>
-            </div>
-            <p class="text-sm text-slate-400 mt-2 sm:mt-0">İstanbul'un en güncel mekan ve kültür seçkisi.</p>
+    <!-- HALL OF FAME (Yerliler vs Turistler Vitrini) -->
+    <section id="halloffame" class="max-w-7xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">KAZANANLAR KÜTÜPHANESİ</span>
+            <h2 class="serif text-3xl font-bold text-white mt-1">Locals vs. Travelers</h2>
+            <p class="text-sm text-slate-400 mt-2">İstanbulluların favorileri ile turistlerin tercihleri arasındaki büyüleyici farklar.</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
-            <!-- Kart 1 -->
-            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-cyan-400/50 transition">
-                <div>
-                    <div class="h-44 rounded-2xl bg-slate-900 border border-white/5 mb-4 flex items-center justify-center text-slate-500 text-sm mono">
-                        [ Görsel: Gastronomi ]
-                    </div>
-                    <span class="text-[11px] mono font-bold text-amber-400 uppercase">GASTRONOMİ & KAHVE</span>
-                    <h3 class="serif text-xl font-bold text-white mt-2">Tarihi Dokuda Modern Kahve Kültürü</h3>
-                    <p class="text-sm text-slate-400 mt-2">Kapadokya taş mimarisinden İstanbul'un tarihi hanlarına uzanan mimari ve kahve deneyimleri.</p>
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Yerlilerin Seçimi -->
+            <div class="glass-card rounded-3xl p-8 border-t-4 border-t-cyan-400">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="text-xs font-bold uppercase mono text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-lg">İSTANBULLULARIN SEÇİMİ</span>
+                    <span class="text-2xl">🇹🇷</span>
                 </div>
-                <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
-                    <span>5 dk okuma</span>
-                    <span class="text-cyan-400 font-semibold cursor-pointer">Yazıyı Oku →</span>
-                </div>
-            </div>
-
-            <!-- Kart 2 -->
-            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-pink-400/50 transition">
-                <div>
-                    <div class="h-44 rounded-2xl bg-slate-900 border border-white/5 mb-4 flex items-center justify-center text-slate-500 text-sm mono">
-                        [ Görsel: Sanat & Tasarım ]
-                    </div>
-                    <span class="text-[11px] mono font-bold text-pink-400 uppercase">SANAT & TASARIM</span>
-                    <h3 class="serif text-xl font-bold text-white mt-2">Anadolu Halı Motiflerinin Modern Tasarıma Yansıması</h3>
-                    <p class="text-sm text-slate-400 mt-2">Geleneksel dokuma sanatlarının günümüz galeri ve iç mekan tasarımlarındaki estetik buluşması.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
-                    <span>4 dk okuma</span>
-                    <span class="text-pink-400 font-semibold cursor-pointer">Yazıyı Oku →</span>
-                </div>
-            </div>
-
-            <!-- Kart 3 -->
-            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-emerald-400/50 transition">
-                <div>
-                    <div class="h-44 rounded-2xl bg-slate-900 border border-white/5 mb-4 flex items-center justify-center text-slate-500 text-sm mono">
-                        [ Görsel: Yaşam & Teknoloji ]
-                    </div>
-                    <span class="text-[11px] mono font-bold text-emerald-400 uppercase">YAŞAM & TEKNOLOJİ</span>
-                    <h3 class="serif text-xl font-bold text-white mt-2">Akıllı Şehirler ve İstanbul'un Yeşil Dönüşümü</h3>
-                    <p class="text-sm text-slate-400 mt-2">Metropol yaşamında yenilenebilir enerji, elektrikli şarj ağları ve sürdürülebilir turizm projeleri.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
-                    <span>6 dk okuma</span>
-                    <span class="text-emerald-400 font-semibold cursor-pointer">Yazıyı Oku →</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bölüm 2: Etkinlikler ve Kültür Ajandası -->
-    <section id="events" class="max-w-7xl mx-auto px-6 py-12 border-t border-white/10">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-pink-400">KÜLTÜR AJANDASI</span>
-                <h2 class="serif text-3xl font-bold text-white mt-1">Bu Hafta İstanbul'da Ne Var?</h2>
-            </div>
-            <p class="text-sm text-slate-400 mt-2 sm:mt-0">Haftanın öne çıkan konser, sergi ve buluşmaları.</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-            <div class="glass-card rounded-3xl p-6 flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] mono font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md">SERGİ</span>
-                    <h3 class="serif text-xl font-bold text-white mt-3">Anadolu Mitosları ve Modern Yansımalar</h3>
-                    <p class="text-sm text-slate-400 mt-1">Karaköy Kültür Merkezi • Her gün açık</p>
-                </div>
-                <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3.5 py-2 rounded-xl">İncele →</span>
-            </div>
-
-            <div class="glass-card rounded-3xl p-6 flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] mono font-bold text-pink-400 bg-pink-500/10 px-2.5 py-1 rounded-md">MÜZİK & PERFORMANS</span>
-                    <h3 class="serif text-xl font-bold text-white mt-3">Sofyalı Sokaklarında Akustik Caz Geceleri</h3>
-                    <p class="text-sm text-slate-400 mt-1">Beyoğlu • Cuma & Cumartesi</p>
-                </div>
-                <span class="text-xs font-bold text-pink-400 bg-pink-500/10 px-3.5 py-2 rounded-xl">İncele →</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bölüm 3: Canlı Nabız / Anketler (Supabase Bağlantılı) -->
-    <section id="polls" class="max-w-7xl mx-auto px-6 py-12 border-t border-white/10">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">KAMUOYU & NABIZ</span>
-                <h2 class="serif text-3xl font-bold text-white mt-1">Kent Gündemi Canlı Anketleri</h2>
-            </div>
-            <p class="text-sm text-slate-400 mt-2 sm:mt-0">Oylamaya katıl, anlık oranları canlı takip et.</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8" id="poll-container">
-            <!-- Anket 1 -->
-            <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-5">
-                        <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                            EKONOMİ & YAŞAM
-                        </span>
-                        <span class="mono text-xs font-semibold text-slate-300 bg-slate-900 px-3 py-1 rounded-full" id="count-1">Yükleniyor...</span>
-                    </div>
-                    <h3 class="serif text-xl font-bold text-white mb-6 leading-snug" id="title-1">
-                        Önümüzdeki 6 ayda kişisel tasarruf ve yatırım önceliğiniz hangi yönde olacak?
-                    </h3>
-                </div>
-                <div class="space-y-3.5" id="options-1"></div>
-            </div>
-
-            <!-- Anket 2 -->
-            <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-5">
-                        <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                            TEKNOLOJİ & İŞ GÜCÜ
-                        </span>
-                        <span class="mono text-xs font-semibold text-slate-300 bg-slate-900 px-3 py-1 rounded-full" id="count-2">Yükleniyor...</span>
-                    </div>
-                    <h3 class="serif text-xl font-bold text-white mb-6 leading-snug" id="title-2">
-                        Yapay zeka araçlarının önümüzdeki 2 yıl içinde mevcut iş modelinizi dönüştüreceğini düşünüyor musunuz?
-                    </h3>
-                </div>
-                <div class="space-y-3.5" id="options-2"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bölüm 4: AI & Veri Altyapısı (Arka Plandakileri Koruyan Bölüm) -->
-    <section id="api" class="max-w-7xl mx-auto px-6 py-12 border-t border-white/10">
-        <div class="glass-card rounded-3xl p-8 md:p-10 border border-indigo-500/20 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div class="max-w-xl">
-                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">B2B & AI DATA</span>
-                <h2 class="serif text-2xl font-bold text-white mt-2">Yapay Zeka Modelleri İçin Canlı Veri Akışı</h2>
+                <h3 class="serif text-2xl font-bold text-white">Kadıköy / Moda</h3>
                 <p class="text-slate-300 text-sm mt-3 leading-relaxed">
-                    İstannpoll, kültürel içeriklerin yanı sıra büyük dil modelleri ve araştırma kurumları için gerçek insan eğilimlerini REST API ve <code>/llms.txt</code> protokolüyle sunar.
+                    Yerel halk, otantik sokak kültürü, sahil yürüyüşleri ve nitelikli gastronomi durakları nedeniyle ilk kez gelenler için Anadolu Yakası'nın kalbini öneriyor.
                 </p>
+                <div class="mt-6 pt-4 border-t border-white/10 flex justify-between text-xs text-slate-400 mono">
+                    <span>Oy Oranı: %48</span>
+                    <span class="text-cyan-400">Verfy: Local Verified</span>
+                </div>
             </div>
-            <div class="bg-slate-950 rounded-2xl p-5 border border-white/10 font-mono text-xs text-indigo-300 shrink-0">
-                <span class="text-emerald-400">● 200 OK</span> GET /api/v1/sentiment/TR-IST
+
+            <!-- Turistlerin Seçimi -->
+            <div class="glass-card rounded-3xl p-8 border-t-4 border-t-pink-500">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="text-xs font-bold uppercase mono text-pink-400 bg-pink-500/10 px-3 py-1 rounded-lg">GEZGİNLERİN SEÇİMİ</span>
+                    <span class="text-2xl">🌍</span>
+                </div>
+                <h3 class="serif text-2xl font-bold text-white">Karaköy & Sultanahmet</h3>
+                <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                    Tarihi yarımadanın ihtişamı ve Karaköy'ün modern sanat/kafe buluşma noktaları, şehri ilk kez keşfeden uluslararası ziyaretçilerin vazgeçilmezi.
+                </p>
+                <div class="mt-6 pt-4 border-t border-white/10 flex justify-between text-xs text-slate-400 mono">
+                    <span>Oy Oranı: %52</span>
+                    <span class="text-pink-400">Verify: Tourist Verified</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Bülten / Abone Ol Alanı -->
-    <section class="max-w-7xl mx-auto px-6 py-16">
-        <div class="rounded-3xl bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 p-8 md:p-12 text-center shadow-2xl">
-            <h3 class="serif text-3xl font-extrabold text-white">Haftalık İstanbul Bülteni</h3>
-            <p class="text-indigo-100 text-sm mt-2 max-w-md mx-auto">En yeni mekanlar, özel dosyalar ve hafta sonu rotaları doğrudan e-posta kutunuza gelsin.</p>
-            <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto">
-                <input type="email" placeholder="E-posta adresiniz..." class="px-5 py-3 rounded-xl bg-slate-950/70 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-white">
-                <button class="bg-white text-slate-950 font-bold px-6 py-3 rounded-xl hover:bg-slate-100 transition text-sm">Abone Ol</button>
+    <!-- Kısa Şehir Rehberi Seçkisi -->
+    <section id="guide" class="max-w-7xl mx-auto px-6 py-12 border-t border-white/10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">EDİTÖRÜN SEÇKİSİ</span>
+                <h2 class="serif text-2xl font-bold text-white mt-1">İstanbul Kültür Notları</h2>
+            </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-card rounded-2xl p-6">
+                <span class="text-[11px] mono font-bold text-amber-400 uppercase">GASTRONOMİ</span>
+                <h3 class="serif text-lg font-bold text-white mt-2">Boğaz Hattında Gizli Kalmış Kahve Durakları</h3>
+                <p class="text-xs text-slate-400 mt-2">Tarihi iskelelerin ardındaki en iyi manzaralı noktalar.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+                <span class="text-[11px] mono font-bold text-pink-400 uppercase">SANAT</span>
+                <h3 class="serif text-lg font-bold text-white mt-2">Haliç Çevresindeki Yeni Nesil Galeri Rotaları</h3>
+                <p class="text-xs text-slate-400 mt-2">Endüstriyel mirasın sanat merkezlerine dönüşümü.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+                <span class="text-[11px] mono font-bold text-emerald-400 uppercase">YAŞAM</span>
+                <h3 class="serif text-lg font-bold text-white mt-2">Adalarda Kalabalıktan Uzak Hafta Sonu Rotaları</h3>
+                <p class="text-xs text-slate-400 mt-2">Saklı patikalar ve sessiz dinlenme alanları.</p>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-white/10 py-12 text-center text-xs text-slate-400">
-        <p class="serif text-lg font-bold text-white mb-2">ISTANPOLL.COM</p>
-        <p>İstanbul'un Kültür, Yaşam ve Nabız Platformu © 2026</p>
+    <footer class="border-t border-white/10 py-10 text-center text-xs text-slate-400 mt-16">
+        <p class="serif text-base font-bold text-white mb-1">ISTANPOLL.COM</p>
+        <p>İstanbul'un Kültür, Yaşam ve Nabız Platformu © 2026 • Yerliler ve Gezginler İçin Bağımsız Veri Akışı</p>
     </footer>
 
-    <!-- Supabase Bağlantı Motoru -->
-    <script>
-        const SUPABASE_URL = 'https://dhxsrjetdktwajjycuhbb.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRoeHNyamV0dGt3YWpqeWN1aGJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyOTU4NDUsImV4cCI6MjExMTg3MTg0NX0.OBiUPQWTM9Apfdr9M4xR_gpF4lvtLgpcynybfCPBKGw';
-
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        const barColors = ['from-cyan-500 to-blue-500', 'from-indigo-500 to-purple-500', 'from-pink-500 to-rose-500'];
-
-        async function loadPolls() {
-            try {
-                const { data: polls } = await supabaseClient.from('polls').select('*');
-                const { data: options } = await supabaseClient.from('poll_options').select('*').order('option_index', { ascending: true });
-
-                if (!polls) return;
-
-                polls.forEach(poll => {
-                    const countEl = document.getElementById(`count-${poll.id}`);
-                    const titleEl = document.getElementById(`title-${poll.id}`);
-                    const optContainer = document.getElementById(`options-${poll.id}`);
-                    
-                    if (!countEl || !optContainer) return;
-
-                    countEl.innerText = `${poll.total_votes.toLocaleString('tr-TR')} Oy`;
-                    titleEl.innerText = poll.title;
-                    optContainer.innerHTML = '';
-
-                    const pollOpts = options.filter(o => o.poll_id === poll.id);
-                    
-                    pollOpts.forEach((opt, idx) => {
-                        const pct = poll.total_votes > 0 ? Math.round((opt.votes / poll.total_votes) * 100) : 0;
-                        const gradient = barColors[idx % barColors.length];
-                        
-                        const btn = document.createElement('button');
-                        btn.className = "relative w-full text-left rounded-2xl bg-slate-900/80 border border-white/10 hover:border-cyan-400/50 p-4 overflow-hidden transition group";
-                        btn.innerHTML = `
-                            <div class="absolute top-0 left-0 bottom-0 bg-gradient-to-r ${gradient} opacity-20 transition-all duration-700" style="width: ${pct}%"></div>
-                            <div class="relative z-10 flex justify-between items-center">
-                                <span class="font-medium text-sm text-slate-200 group-hover:text-white">${opt.option_text}</span>
-                                <span class="mono text-xs font-bold text-cyan-300 bg-slate-950 px-2.5 py-1 rounded-lg">%${pct}</span>
-                            </div>
-                        `;
-                        btn.onclick = () => castVote(poll.id, opt.id);
-                        optContainer.appendChild(btn);
-                    });
-                });
-            } catch (err) {
-                console.error("Yükleme hatası:", err);
-            }
-        }
-
-        async function castVote(pollId, optionId) {
-            try {
-                const { data: currentOpt } = await supabaseClient.from('poll_options').select('votes').eq('id', optionId).single();
-                const { data: currentPoll } = await supabaseClient.from('polls').select('total_votes').eq('id', pollId).single();
-
-                await supabaseClient.from('poll_options').update({ votes: currentOpt.votes + 1 }).eq('id', optionId);
-                await supabaseClient.from('polls').update({ total_votes: currentPoll.total_votes + 1 }).eq('id', pollId);
-
-                loadPolls();
-            } catch (err) {
-                console.error("Oy hatası:", err);
-            }
-        }
-
-        window.onload = loadPolls;
-    </script>
 </body>
 </html>
