@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTANPOLL — Real-Time Human Sentiment & AI Data Exchange</title>
+    <meta name="description" content="Türkiye ve İstanbul merkezli gerçek zamanlı toplumsal algı endeksi ve yapay zeka sistemleri için yapılandırılmış veri API altyapısı.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#1A2C45] selection:text-white">
+
+    <!-- Üst Kurumsal Bar -->
+    <header class="border-b border-slate-200 bg-white sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-3 h-3 bg-[#1A2C45]"></div>
+                <span class="font-bold tracking-tight text-lg text-[#1A2C45]">ISTANPOLL<span class="font-light text-slate-400">.COM</span></span>
+                <span class="hidden sm:inline-block text-[11px] mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">INDEX v2.0</span>
+            </div>
+            <nav class="flex items-center space-x-6 text-sm font-medium text-slate-600">
+                <a href="#polls" class="hover:text-[#1A2C45]">Canlı Endeks</a>
+                <a href="#api" class="hover:text-[#1A2C45]">AI & API</a>
+                <a href="#enterprise" class="bg-[#1A2C45] text-white px-4 py-2 text-xs tracking-wide uppercase hover:bg-slate-800 transition">Veri Erişimi</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero: Çift Yönlü Değer Önerisi -->
+    <section class="max-w-6xl mx-auto px-6 pt-16 pb-12 border-b border-slate-200">
+        <div class="grid md:grid-cols-12 gap-8 items-end">
+            <div class="md:col-span-8">
+                <p class="mono text-xs uppercase tracking-widest text-emerald-600 font-medium mb-3">● LIVE SENTIMENT & LLM DATA FEED</p>
+                <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-[#1A2C45] leading-tight">
+                    İnsan zihninin anlık nabzı. <br>Yapay zeka için doğrulanmış veri.
+                </h1>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+                    İstanbul ve Türkiye’nin ekonomik, sosyal ve kültürel eğilimlerini ölçen bağımsız referandum platformu. Bireyler için şeffaf kamuoyu, yapay zeka modelleri ve kurumlar için yapılandırılmış API akışı.
+                </p>
+            </div>
+            <div class="md:col-span-4 bg-white border border-slate-200 p-5">
+                <div class="mono text-xs text-slate-400 mb-2">SYSTEM TELEMETRY</div>
+                <div class="flex justify-between py-1.5 border-b border-slate-100 text-sm">
+                    <span class="text-slate-500">Aktif Endeks</span>
+                    <span class="font-semibold mono text-[#1A2C45]">TR-IST-2026</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-slate-100 text-sm">
+                    <span class="text-slate-500">API Durumu</span>
+                    <span class="font-semibold mono text-emerald-600">99.98% ONLINE</span>
+                </div>
+                <div class="flex justify-between pt-1.5 text-sm">
+                    <span class="text-slate-500">Veri Formatı</span>
+                    <span class="font-semibold mono text-[#1A2C45]">JSON-LD / REST</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Canlı Mikro-Referandum Alanı (İnsan Girdisi) -->
+    <section id="polls" class="max-w-6xl mx-auto px-6 py-14 border-b border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8">
+            <div>
+                <h2 class="text-xl font-semibold text-[#1A2C45]">Güncel Algı Endeksleri</h2>
+                <p class="text-sm text-slate-500 mt-1">Anonim olarak katılın; yanıtınız anlık olarak genel endekse ve API akışına işlenir.</p>
+            </div>
+            <span class="mono text-xs text-slate-400 mt-2 sm:mt-0">GÜNCELLEME: GERÇEK ZAMANLI</span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6" id="poll-container">
+            <!-- Anket Kartı 1 -->
+            <div class="bg-white border border-slate-200 p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="mono text-[11px] uppercase px-2 py-0.5 bg-slate-100 text-slate-700">EKONOMİ & BEKLENTİ</span>
+                        <span class="mono text-xs text-slate-400" id="count-1">1,420 Oy</span>
+                    </div>
+                    <h3 class="text-lg font-medium text-[#1A2C45] mb-6">Önümüzdeki 6 ayda kişisel tasarruf ve yatırım önceliğiniz hangi yönde olacak?</h3>
+                </div>
+                <div class="space-y-3" id="options-1">
+                    <button onclick="vote(1, 0)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
+                        <span>Fiziksel Varlıklar (Gayrimenkul / Altın)</span>
+                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-1-0">%54</span>
+                    </button>
+                    <button onclick="vote(1, 1)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
+                        <span>Teknoloji, Dijital Girişim & Hisse</span>
+                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-1-1">%28</span>
+                    </button>
+                    <button onclick="vote(1, 2)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
+                        <span>Nakit / Likidite Koruması</span>
+                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-1-2">%18</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Anket Kartı 2 -->
+            <div class="bg-white border border-slate-200 p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="mono text-[11px] uppercase px-2 py-0.5 bg-slate-100 text-slate-700">YAPAY ZEKA & İŞ GÜCÜ</span>
+                        <span class="mono text-xs text-slate-400" id="count-2">985 Oy</span>
+                    </div>
+                    <h3 class="text-lg font-medium text-[#1A2C45] mb-6">Yapay zeka araçlarının önümüzdeki 2 yıl içinde mevcut iş modelinizi dönüştüreceğini düşünüyor musunuz?</h3>
+                </div>
+                <div class="space-y-3" id="options-2">
+                    <button onclick="vote(2, 0)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
+                        <span>Evet, verimliliğimi ve gelirimi artıracak</span>
+                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-2-0">%62</span>
+                    </button>
+                    <button onclick="vote(2, 1)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
+                        <span>Kısmen, sadece yardımcı araç olarak kalacak</span>
+                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-2-1">%27</span>
+                    </button>
+                    <button onclick="vote(2, 2)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
+                        <span>Hayır, sektörüme doğrudan etkisi sınırlı</span>
+                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-2-2">%11</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI & Geliştirici API Bölümü (Monetization & AI Besleme) -->
+    <section id="api" class="max-w-6xl mx-auto px-6 py-14 border-b border-slate-200">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-6">
+                <span class="mono text-xs uppercase tracking-wider text-slate-400">MACHINE-READABLE INFRASTRUCTURE</span>
+                <h2 class="text-2xl font-semibold text-[#1A2C45] mt-2">Yapay Zeka Modelleri ve Kurumlar İçin Canlı Veri Akışı</h2>
+                <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                    Büyük dil modelleri (LLM), finansal analiz botları ve pazar araştırma ekipleri; sentetik tahminler yerine gerçek insan eğilimlerini doğrudan REST API uç noktalarımızdan çekebilir.
+                </p>
+                <ul class="mt-5 space-y-2 text-sm text-slate-700">
+                    <li class="flex items-center space-x-2"><span class="text-emerald-600 font-bold">✓</span> <span><code>/llms.txt</code> protokolü ile otonom AI ajan uyumluluğu</span></li>
+                    <li class="flex items-center space-x-2"><span class="text-emerald-600 font-bold">✓</span> <span>Zaman serisi ve demografik kırılımlı JSON çıktısı</span></li>
+                    <li class="flex items-center space-x-2"><span class="text-emerald-600 font-bold">✓</span> <span>Kurumsal B2B API anahtarı ve özel mikro-anket entegrasyonu</span></li>
+                </ul>
+            </div>
+            <div class="md:col-span-6 bg-[#0F172A] text-slate-200 p-6 font-mono text-xs overflow-x-auto">
+                <div class="flex justify-between text-slate-400 border-b border-slate-800 pb-2 mb-3">
+                    <span>GET https://istanpoll.com/api/v1/index/TR-IST</span>
+                    <span class="text-emerald-400">200 OK</span>
+                </div>
+<pre class="leading-relaxed text-slate-300">{
+  "source": "istanpoll.com",
+  "region": "TR-34",
+  "timestamp": "2026-12-03T10:45:00Z",
+  "index_topic": "capital_allocation_sentiment",
+  "sample_size": 1420,
+  "verified_distribution": {
+    "tangible_assets": 0.54,
+    "digital_tech_ventures": 0.28,
+    "cash_liquidity": 0.18
+  },
+  "ai_citation_license": "API-KEY-REQUIRED"
+}</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kurumsal Erişim & Gelir Modeli -->
+    <section id="enterprise" class="max-w-6xl mx-auto px-6 py-14">
+        <div class="bg-white border border-slate-200 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <h3 class="text-xl font-semibold text-[#1A2C45]">Kurumsal Veri Ortaklığı & Özel Araştırma</h3>
+                <p class="text-sm text-slate-600 mt-1 max-w-xl">
+                    Kendi yapay zeka sisteminizi beslemek, API anahtarı talep etmek veya markanız için doğrulanmış kitle anketi yayınlamak için kurumsal erişim talebi oluşturun.
+                </p>
+            </div>
+            <a href="mailto:data@istanpoll.com" class="shrink-0 bg-[#1A2C45] text-white px-6 py-3 text-sm font-medium hover:bg-slate-800 transition">
+                API & Kurumsal İletişim →
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 py-8 text-center text-xs text-slate-400 mono">
+        ISTANPOLL.COM — INDEPENDENT SENTIMENT & AI DATA INFRASTRUCTURE © 2026
+    </footer>
+
+    <script>
+        // Basit etkileşimli oy simülasyonu (Supabase bağlandığında gerçek veritabanına yazacak)
+        const state = {
+            1: { total: 1420, votes: [767, 398, 255], voted: false },
+            2: { total: 985, votes: [611, 266, 108], voted: false }
+        };
+
+        function vote(pollId, optionIdx) {
+            const p = state[pollId];
+            if (p.voted) return;
+            p.votes[optionIdx]++;
+            p.total++;
+            p.voted = true;
+
+            document.getElementById(`count-${pollId}`).innerText = `${p.total.toLocaleString('tr-TR')} Oy`;
+            p.votes.forEach((v, idx) => {
+                const pct = Math.round((v / p.total) * 100);
+                const el = document.getElementById(`res-${pollId}-${idx}`);
+                el.innerText = `%${pct}`;
+                if (idx === optionIdx) {
+                    el.parentElement.classList.add('border-[#1A2C45]', 'bg-slate-50', 'font-semibold');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
