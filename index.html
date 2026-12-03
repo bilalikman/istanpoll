@@ -6,6 +6,8 @@
     <title>ISTANPOLL — Real-Time Human Sentiment & AI Data Exchange</title>
     <meta name="description" content="Türkiye ve İstanbul merkezli gerçek zamanlı toplumsal algı endeksi ve yapay zeka sistemleri için yapılandırılmış veri API altyapısı.">
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS Client Kütüphanesi -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
@@ -60,70 +62,48 @@
         </div>
     </section>
 
-    <!-- Canlı Mikro-Referandum Alanı (İnsan Girdisi) -->
+    <!-- Canlı Mikro-Referandum Alanı (Supabase Bağlantılı) -->
     <section id="polls" class="max-w-6xl mx-auto px-6 py-14 border-b border-slate-200">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8">
             <div>
                 <h2 class="text-xl font-semibold text-[#1A2C45]">Güncel Algı Endeksleri</h2>
-                <p class="text-sm text-slate-500 mt-1">Anonim olarak katılın; yanıtınız anlık olarak genel endekse ve API akışına işlenir.</p>
+                <p class="text-sm text-slate-500 mt-1">Anonim olarak katılın; yanıtınız doğrudan canlı veritabanına işlenir.</p>
             </div>
             <span class="mono text-xs text-slate-400 mt-2 sm:mt-0">GÜNCELLEME: GERÇEK ZAMANLI</span>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6" id="poll-container">
-            <!-- Anket Kartı 1 -->
+            <!-- Anket 1 -->
             <div class="bg-white border border-slate-200 p-6 flex flex-col justify-between">
                 <div>
                     <div class="flex justify-between items-center mb-4">
                         <span class="mono text-[11px] uppercase px-2 py-0.5 bg-slate-100 text-slate-700">EKONOMİ & BEKLENTİ</span>
-                        <span class="mono text-xs text-slate-400" id="count-1">1,420 Oy</span>
+                        <span class="mono text-xs text-slate-400" id="count-1">Yükleniyor...</span>
                     </div>
-                    <h3 class="text-lg font-medium text-[#1A2C45] mb-6">Önümüzdeki 6 ayda kişisel tasarruf ve yatırım önceliğiniz hangi yönde olacak?</h3>
+                    <h3 class="text-lg font-medium text-[#1A2C45] mb-6" id="title-1">Önümüzdeki 6 ayda kişisel tasarruf ve yatırım önceliğiniz hangi yönde olacak?</h3>
                 </div>
                 <div class="space-y-3" id="options-1">
-                    <button onclick="vote(1, 0)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
-                        <span>Fiziksel Varlıklar (Gayrimenkul / Altın)</span>
-                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-1-0">%54</span>
-                    </button>
-                    <button onclick="vote(1, 1)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
-                        <span>Teknoloji, Dijital Girişim & Hisse</span>
-                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-1-1">%28</span>
-                    </button>
-                    <button onclick="vote(1, 2)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
-                        <span>Nakit / Likidite Koruması</span>
-                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-1-2">%18</span>
-                    </button>
+                    <!-- Dinamik olarak Supabase'den dolacak -->
                 </div>
             </div>
 
-            <!-- Anket Kartı 2 -->
+            <!-- Anket 2 -->
             <div class="bg-white border border-slate-200 p-6 flex flex-col justify-between">
                 <div>
                     <div class="flex justify-between items-center mb-4">
                         <span class="mono text-[11px] uppercase px-2 py-0.5 bg-slate-100 text-slate-700">YAPAY ZEKA & İŞ GÜCÜ</span>
-                        <span class="mono text-xs text-slate-400" id="count-2">985 Oy</span>
+                        <span class="mono text-xs text-slate-400" id="count-2">Yükleniyor...</span>
                     </div>
-                    <h3 class="text-lg font-medium text-[#1A2C45] mb-6">Yapay zeka araçlarının önümüzdeki 2 yıl içinde mevcut iş modelinizi dönüştüreceğini düşünüyor musunuz?</h3>
+                    <h3 class="text-lg font-medium text-[#1A2C45] mb-6" id="title-2">Yapay zeka araçlarının önümüzdeki 2 yıl içinde mevcut iş modelinizi dönüştüreceğini düşünüyor musunuz?</h3>
                 </div>
                 <div class="space-y-3" id="options-2">
-                    <button onclick="vote(2, 0)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
-                        <span>Evet, verimliliğimi ve gelirimi artıracak</span>
-                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-2-0">%62</span>
-                    </button>
-                    <button onclick="vote(2, 1)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
-                        <span>Kısmen, sadece yardımcı araç olarak kalacak</span>
-                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-2-1">%27</span>
-                    </button>
-                    <button onclick="vote(2, 2)" class="w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group">
-                        <span>Hayır, sektörüme doğrudan etkisi sınırlı</span>
-                        <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]" id="res-2-2">%11</span>
-                    </button>
+                    <!-- Dinamik olarak Supabase'den dolacak -->
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- AI & Geliştirici API Bölümü (Monetization & AI Besleme) -->
+    <!-- AI & Geliştirici API Bölümü -->
     <section id="api" class="max-w-6xl mx-auto px-6 py-14 border-b border-slate-200">
         <div class="grid md:grid-cols-12 gap-8 items-center">
             <div class="md:col-span-6">
@@ -148,12 +128,7 @@
   "region": "TR-34",
   "timestamp": "2026-12-03T10:45:00Z",
   "index_topic": "capital_allocation_sentiment",
-  "sample_size": 1420,
-  "verified_distribution": {
-    "tangible_assets": 0.54,
-    "digital_tech_ventures": 0.28,
-    "cash_liquidity": 0.18
-  },
+  "sample_size": 2405,
   "ai_citation_license": "API-KEY-REQUIRED"
 }</pre>
             </div>
@@ -180,30 +155,66 @@
         ISTANPOLL.COM — INDEPENDENT SENTIMENT & AI DATA INFRASTRUCTURE © 2026
     </footer>
 
+    <!-- Supabase Entegrasyon Scripti -->
     <script>
-        // Basit etkileşimli oy simülasyonu (Supabase bağlandığında gerçek veritabanına yazacak)
-        const state = {
-            1: { total: 1420, votes: [767, 398, 255], voted: false },
-            2: { total: 985, votes: [611, 266, 108], voted: false }
-        };
+        // Supabase Bağlantı Bilgileri İşlendi
+        const SUPABASE_URL = 'https://dhxsrjetdktwajjycuhbb.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRoeHNyamV0dGt3YWpqeWN1aGJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyOTU4NDUsImV4cCI6MjExMTg3MTg0NX0.OBiUPQWTM9Apfdr9M4xR_gpF4lvtLgpcynybfCPBKGw';
 
-        function vote(pollId, optionIdx) {
-            const p = state[pollId];
-            if (p.voted) return;
-            p.votes[optionIdx]++;
-            p.total++;
-            p.voted = true;
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-            document.getElementById(`count-${pollId}`).innerText = `${p.total.toLocaleString('tr-TR')} Oy`;
-            p.votes.forEach((v, idx) => {
-                const pct = Math.round((v / p.total) * 100);
-                const el = document.getElementById(`res-${pollId}-${idx}`);
-                el.innerText = `%${pct}`;
-                if (idx === optionIdx) {
-                    el.parentElement.classList.add('border-[#1A2C45]', 'bg-slate-50', 'font-semibold');
-                }
-            });
+        // Sayfa açıldığında verileri Supabase'den çek
+        async function loadPolls() {
+            try {
+                const { data: polls, error: pollError } = await supabaseClient.from('polls').select('*');
+                const { data: options, error: optError } = await supabaseClient.from('poll_options').select('*');
+
+                if (pollError || optError) throw new Error('Veri çekilemedi');
+
+                polls.forEach(poll => {
+                    document.getElementById(`count-${poll.id}`).innerText = `${poll.total_votes.toLocaleString('tr-TR')} Oy`;
+                    document.getElementById(`title-${poll.id}`).innerText = poll.title;
+
+                    const optContainer = document.getElementById(`options-${poll.id}`);
+                    optContainer.innerHTML = '';
+
+                    const pollOpts = options.filter(o => o.poll_id === poll.id);
+                    
+                    pollOpts.forEach(opt => {
+                        const pct = poll.total_votes > 0 ? Math.round((opt.votes / poll.total_votes) * 100) : 0;
+                        
+                        const btn = document.createElement('button');
+                        btn.className = "w-full text-left border border-slate-200 hover:border-[#1A2C45] p-3 text-sm transition flex justify-between items-center group";
+                        btn.innerHTML = `
+                            <span>${opt.option_text}</span>
+                            <span class="mono text-xs text-slate-400 group-hover:text-[#1A2C45]">%${pct} (${opt.votes})</span>
+                        `;
+                        btn.onclick = () => castVote(poll.id, opt.id);
+                        optContainer.appendChild(btn);
+                    });
+                });
+            } catch (err) {
+                console.error("Supabase yükleme hatası:", err);
+            }
         }
+
+        // Oy verme fonksiyonu
+        async function castVote(pollId, optionId) {
+            try {
+                const { data: currentOpt } = await supabaseClient.from('poll_options').select('votes').eq('id', optionId).single();
+                const { data: currentPoll } = await supabaseClient.from('polls').select('total_votes').eq('id', pollId).single();
+
+                await supabaseClient.from('poll_options').update({ votes: currentOpt.votes + 1 }).eq('id', optionId);
+                await supabaseClient.from('polls').update({ total_votes: currentPoll.total_votes + 1 }).eq('id', pollId);
+
+                loadPolls();
+                alert('Oyunuz güvenle kaydedildi. Teşekkürler!');
+            } catch (err) {
+                console.error("Oy verme hatası:", err);
+            }
+        }
+
+        window.onload = loadPolls;
     </script>
 </body>
 </html>
