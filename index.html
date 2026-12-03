@@ -78,16 +78,17 @@
             border-radius: 16px;
             box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
             border: 1px solid var(--border);
-            padding: 1.5rem;
+            padding: 1.8rem;
         }
         .poll-header {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             font-size: 0.85rem;
             font-weight: 700;
             color: var(--accent);
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -104,9 +105,47 @@
             50% { transform: scale(1.2); opacity: 1; }
             100% { transform: scale(0.95); opacity: 0.7; }
         }
-        /* Paylaşım Alanı Stilleri */
+        .vote-box {
+            text-align: center;
+            padding: 1.8rem 1rem 2rem;
+        }
+        .vote-box h3 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+        .vote-box .tr-q {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+        .vote-meta {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin: 1rem 0 1.6rem;
+        }
+        .btn-vote {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 1rem 2.2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .btn-vote:hover {
+            transform: translateY(-2px);
+            background-color: #be123c;
+        }
         .share-box {
-            margin-top: 1.5rem;
+            margin-top: 1rem;
             padding-top: 1.5rem;
             border-top: 1px dashed var(--border);
             text-align: center;
@@ -188,7 +227,7 @@
         @media (max-width: 640px) {
             .hero h1 { font-size: 1.9rem; }
             .versus-grid { grid-template-columns: 1fr; }
-            .btn-share { width: 100%; justify-content: center; }
+            .btn-share, .btn-vote { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -210,12 +249,17 @@
             <span class="live-dot"></span> Poll #01 — Live Now / Şu An Oylanıyor
         </div>
         
-        <!-- Tally Embed Başlangıç -->
-     https://tally.so/embed/PR5y2d?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1
-        <!-- Tally Embed Bitiş -->
+        <div class="vote-box">
+            <h3>
+                Best Neighborhood for a First-Timer in Istanbul?
+                <span class="tr-q">İstanbul'a İlk Kez Gelenler İçin En İyi Mahalle Hangisi?</span>
+            </h3>
+            <p class="vote-meta">2 questions • Takes 5 seconds • No sign-up required</p>
+            <a href="https://tally.so" target="_blank" rel="noopener" class="btn-vote">
+                Cast Your Vote Now / Hemen Oy Ver →
+            </a>
+        </div>
 
-
-        <!-- Tek Tıkla Paylaşım Alanı -->
         <div class="share-box">
             <div class="share-title">Challenge a friend / Arkadaşına gönder, o da oylasın:</div>
             <div class="share-buttons">
@@ -237,25 +281,3 @@
             <h2>How It Works / Nasıl Çalışır?</h2>
             <p>Every week we ask one question. Next week, we reveal the gap between locals and visitors.</p>
         </div>
-        <div class="versus-grid">
-            <div class="card locals">
-                <span class="card-tag">🔵 Locals' Choice (İstanbullular)</span>
-                <h3>Coming Next Week...</h3>
-                <p>Vote in Poll #01 above to help crown the #1 neighborhood recommended by real Istanbulites.</p>
-            </div>
-            <div class="card tourists">
-                <span class="card-tag">🔴 Travelers & Expats (Gezginler)</span>
-                <h3>Coming Next Week...</h3>
-                <p>See which neighborhood wins the hearts of visitors and expats exploring the city.</p>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>© 2026 Istanpoll — Crowdsourced City Guide of Istanbul.</p>
-    </footer>
-
-    <script>
-        function copyLink(btn) {
-            navigator.clipboard.writeText('https://istanpoll.com');
-            const originalText = btn.innerText;
